@@ -57,6 +57,13 @@ public class TestRunner
             // Apply Given conditions (validate initial state)
             foreach (var given in scenario.GivenAttributes)
             {
+                if (string.IsNullOrWhiteSpace(given.Property))
+                {
+                    result.Success = false;
+                    result.ErrorMessage = "Given attribute is missing a property name.";
+                    return result;
+                }
+
                 if (!initialState.ContainsKey(given.Property))
                 {
                     result.Success = false;
@@ -109,7 +116,8 @@ public class TestRunner
                     {
                         expectedValue = ParseExpectedValue(customExpected);
                     }
-                    else if (expectedOutcomes?.TryGetValue(then.Attribute.Property, out var jsonExpected) == true)
+                    else if (!string.IsNullOrWhiteSpace(then.Attribute.Property) &&
+                        expectedOutcomes?.TryGetValue(then.Attribute.Property, out var jsonExpected) == true)
                     {
                         expectedValue = jsonExpected;
                     }
@@ -340,7 +348,10 @@ public class TestRunner
             actual = ConvertJsonElement(jsonElement);
         }
 
-        return actual.ToString() == expected.ToString();
+        var actualText = actual?.ToString();
+        var expectedText = expected?.ToString();
+
+        return string.Equals(actualText, expectedText, StringComparison.Ordinal);
     }
 
     private static bool CompareValues(object? actual, object? expected, string operatorType)
@@ -398,7 +409,10 @@ public class TestRunner
         var given = new Dictionary<string, object?>();
         foreach (var givenAttr in scenario.GivenAttributes)
         {
-            given[givenAttr.Property] = givenAttr.Value;
+            if (!string.IsNullOrWhiteSpace(givenAttr.Property))
+            {
+                given[givenAttr.Property] = givenAttr.Value;
+            }
         }
         
         // Add postcondition properties to Given if they don't exist (for initial state)

@@ -1,13 +1,12 @@
 using Bunit;
 using LowlandTech.Specs.UI.Components;
-using BunitTestContext = Bunit.TestContext;
 
 namespace LowlandTech.Specs.Tests.Components;
 
 /// <summary>
 /// bUnit tests for the ScenarioCard component.
 /// </summary>
-public class ScenarioCardComponentTests : BunitTestContext
+public class ScenarioCardComponentTests : BunitContext
 {
     [Fact]
     public void ScenarioCard_DisplaysScenarioLabel()
@@ -22,7 +21,8 @@ public class ScenarioCardComponentTests : BunitTestContext
 
         // Assert
         var markup = cut.Markup;
-        Assert.Contains(scenario.ScenarioAttribute.Label, markup);
+        Assert.False(string.IsNullOrWhiteSpace(scenario.ScenarioAttribute.Label));
+        Assert.Contains(scenario.ScenarioAttribute.Label!, markup);
     }
 
     [Fact]
@@ -38,7 +38,8 @@ public class ScenarioCardComponentTests : BunitTestContext
 
         // Assert
         var markup = cut.Markup;
-        Assert.Contains(scenario.ScenarioAttribute.ScenarioId, markup);
+        Assert.False(string.IsNullOrWhiteSpace(scenario.ScenarioAttribute.ScenarioId));
+        Assert.Contains(scenario.ScenarioAttribute.ScenarioId!, markup);
     }
 
     [Fact]

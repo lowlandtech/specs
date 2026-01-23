@@ -1,13 +1,12 @@
 using Bunit;
 using LowlandTech.Specs.UI.Components;
-using BunitTestContext = Bunit.TestContext;
 
 namespace LowlandTech.Specs.Tests.Components;
 
 /// <summary>
 /// bUnit tests for the TryItScenario interactive component.
 /// </summary>
-public class TryItScenarioComponentTests : BunitTestContext
+public class TryItScenarioComponentTests : BunitContext
 {
     [Fact]
     public void TryItScenario_Renders_WithScenario()

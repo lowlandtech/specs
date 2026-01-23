@@ -1,6 +1,5 @@
 using Bunit;
 using LowlandTech.Specs.UI.Components;
-using BunitTestContext = Bunit.TestContext;
 
 namespace LowlandTech.Specs.Tests.Components;
 
@@ -8,7 +7,7 @@ namespace LowlandTech.Specs.Tests.Components;
 /// bUnit tests for Blazor components in the SpecsViewer.
 /// These replace Playwright E2E tests with faster, more reliable component tests.
 /// </summary>
-public class SpecsViewerComponentTests : BunitTestContext
+public class SpecsViewerComponentTests : BunitContext
 {
     [Fact]
     public void SpecsViewer_Renders_Successfully()

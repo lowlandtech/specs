@@ -21,15 +21,14 @@ We use [bUnit](https://bunit.dev/) for testing Blazor components. bUnit provides
 
 ```csharp
 using Bunit;
-using BunitTestContext = Bunit.TestContext;
 
-public class MyComponentTests : BunitTestContext
+public class MyComponentTests : BunitContext
 {
     [Fact]
     public void Component_Renders_Successfully()
     {
         // Act
-        var cut = RenderComponent<MyComponent>();
+        var cut = Render<MyComponent>();
 
         // Assert
         Assert.NotNull(cut);
@@ -47,7 +46,7 @@ public void Component_DisplaysParameter()
     var testValue = "Test Value";
 
     // Act
-    var cut = RenderComponent<MyComponent>(parameters => parameters
+    var cut = Render<MyComponent>(parameters => parameters
         .Add(p => p.Title, testValue));
 
     // Assert
@@ -62,7 +61,7 @@ public void Component_DisplaysParameter()
 public void Button_Click_TriggersAction()
 {
     // Arrange
-    var cut = RenderComponent<MyComponent>();
+    var cut = Render<MyComponent>();
     var button = cut.Find("button");
 
     // Act
@@ -85,7 +84,7 @@ public void Component_UsesInjectedService()
     Services.AddSingleton<IMyService>(mockService);
 
     // Act
-    var cut = RenderComponent<MyComponent>();
+    var cut = Render<MyComponent>();
 
     // Assert
     Assert.True(mockService.WasCalled);
@@ -148,7 +147,7 @@ Assert.NotNull(button);
 public async Task Component_LoadsDataAsync()
 {
     // Arrange
-    var cut = RenderComponent<AsyncComponent>();
+    var cut = Render<AsyncComponent>();
 
     // Wait for rendering to complete
     await cut.InvokeAsync(() => Task.CompletedTask);
@@ -161,14 +160,14 @@ public async Task Component_LoadsDataAsync()
 
 ## Tips and Best Practices
 
-### 1. Use TestContext Alias
+### 1. Use BunitContext Base Class
 
-Avoid namespace conflicts with xUnit:
+Use `BunitContext` as the base class for your test classes:
 
 ```csharp
-using BunitTestContext = Bunit.TestContext;
+using Bunit;
 
-public class MyTests : BunitTestContext { }
+public class MyTests : BunitContext { }
 ```
 
 ### 2. Use data-testid Attributes
@@ -212,10 +211,10 @@ public void Component_HandlesClick() { ... }
 
 ### 5. Clean Up Resources
 
-bUnit's `TestContext` implements `IDisposable`:
+bUnit's `BunitContext` implements `IDisposable`:
 
 ```csharp
-public class MyTests : BunitTestContext
+public class MyTests : BunitContext
 {
     // Automatically disposed after each test
 }
@@ -248,7 +247,19 @@ Tests run automatically on push/PR. No special setup needed!
 
 ## Troubleshooting
 
-### Issue: TestContext Ambiguity
+### Issue: TestContext Obsolete
+
+```
+CS0618: 'TestContext' is obsolete: 'Use BunitContext instead.'
+```
+
+**Solution:**
+```csharp
+using Bunit;
+public class MyTests : BunitContext { }
+```
+
+### Issue: TestContext Ambiguity (Older bUnit versions)
 
 ```
 CS0104: 'TestContext' is an ambiguous reference between 'Bunit.TestContext' and 'Xunit.TestContext'
@@ -256,8 +267,8 @@ CS0104: 'TestContext' is an ambiguous reference between 'Bunit.TestContext' and 
 
 **Solution:**
 ```csharp
-using BunitTestContext = Bunit.TestContext;
-public class MyTests : BunitTestContext { }
+using Bunit;
+public class MyTests : BunitContext { }
 ```
 
 ### Issue: Component Not Found
