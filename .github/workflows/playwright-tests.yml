@@ -1,0 +1,64 @@
+name: Playwright E2E Tests
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+env:
+  REPOSITORY_ROOT: ${{ github.workspace }}
+
+jobs:
+  playwright-tests:
+    name: Playwright E2E Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+    
+    - name: Setup .NET 10
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '10.0.x'
+    
+    - name: Restore dependencies
+      run: dotnet restore
+    
+    - name: Build solution
+      run: dotnet build --configuration Release --no-restore
+    
+    - name: Build E2E test project
+      run: dotnet build src/e2e/LowlandTech.Specs.ETE.Tests.csproj --configuration Release --no-restore
+    
+    # KEY STEP: Install Playwright browsers
+    - name: Install Playwright CLI
+      run: dotnet tool install --global Microsoft.Playwright.CLI
+    
+    - name: Install Playwright browsers
+      run: playwright install --with-deps chromium
+      # Use --with-deps to install system dependencies on Linux
+      # Use chromium only to save time and space (instead of all browsers)
+    
+    - name: Run E2E tests
+      run: dotnet test src/e2e/LowlandTech.Specs.ETE.Tests.csproj --configuration Release --no-build --verbosity normal
+      env:
+        REPOSITORY_ROOT: ${{ github.workspace }}
+    
+    - name: Upload test results
+      uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: test-results
+        path: '**/TestResults/**'
+        retention-days: 30
+    
+    - name: Upload Playwright screenshots (on failure)
+      uses: actions/upload-artifact@v4
+      if: failure()
+      with:
+        name: playwright-screenshots
+        path: screenshots/
+        retention-days: 7

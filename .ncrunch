@@ -1,0 +1,15 @@
+&lt;SolutionConfiguration&gt;
+  &lt;Settings&gt;
+    &lt;!-- Allow NCrunch to use environment variables --&gt;
+    &lt;AllowParallelTestExecution&gt;True&lt;/AllowParallelTestExecution&gt;
+    &lt;!-- Copy repository files to NCrunch workspace --&gt;
+    &lt;CopyReferencedAssembliesToWorkspace&gt;True&lt;/CopyReferencedAssembliesToWorkspace&gt;
+  &lt;/Settings&gt;
+  
+  &lt;FileSettings&gt;
+    &lt;!-- E2E Tests need special handling --&gt;
+    &lt;IgnoredFiles&gt;
+      &lt;AllFilesByWildcard&gt;*.feature&lt;/AllFilesByWildcard&gt;
+    &lt;/IgnoredFiles&gt;
+  &lt;/FileSettings&gt;
+&lt;/SolutionConfiguration&gt;

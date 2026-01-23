@@ -1,4 +1,4 @@
-namespace LowlandTech.Specs;
+namespace LowlandTech.Specs.Execution;
 
 public abstract class WhenTestingFor<T> : IDisposable
 {

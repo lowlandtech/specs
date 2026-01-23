@@ -1,6 +1,7 @@
 using System.Reflection;
+using LowlandTech.Specs.Attributes;
 
-namespace LowlandTech.Specs;
+namespace LowlandTech.Specs.Execution;
 
 /// <summary>
 /// Provides auto-execution capabilities for BDD-style tests,

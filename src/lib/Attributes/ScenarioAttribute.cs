@@ -1,4 +1,4 @@
-namespace LowlandTech.Specs;
+namespace LowlandTech.Specs.Attributes;
 
 /// <summary>
 /// Marks a test class as a BDD scenario. Applied at the class level to provide

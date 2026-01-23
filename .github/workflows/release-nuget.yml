@@ -1,0 +1,50 @@
+name: Release NuGet
+
+on:
+  push:
+    tags:
+      - "20*"
+
+jobs:
+  build-test-pack:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+          dotnet-quality: "preview"
+
+      - name: Validate NuGet secrets
+        env:
+          NUGET_SOURCE: ${{ secrets.LOWLANDTECH_NUGET_SOURCE }}
+          NUGET_API_KEY: ${{ secrets.LOWLANDTECH_NUGET_API_KEY }}
+        run: |
+          if [ -z "$NUGET_SOURCE" ] || [ -z "$NUGET_API_KEY" ]; then
+            echo "Missing LOWLANDTECH_NUGET_SOURCE or LOWLANDTECH_NUGET_API_KEY secrets." >&2
+            exit 1
+          fi
+
+      - name: Restore
+        run: dotnet restore specs.slnx
+
+      - name: Build
+        run: dotnet build specs.slnx -c Release --no-restore
+
+      - name: Test
+        run: dotnet test specs.slnx -c Release --no-build
+
+      - name: Pack
+        run: |
+          VERSION="$GITHUB_REF_NAME"
+          dotnet pack src/lib/LowlandTech.Specs.csproj -c Release -o artifacts /p:Version=$VERSION
+
+      - name: Push
+        env:
+          NUGET_SOURCE: ${{ secrets.LOWLANDTECH_NUGET_SOURCE }}
+          NUGET_API_KEY: ${{ secrets.LOWLANDTECH_NUGET_API_KEY }}
+        run: dotnet nuget push "artifacts/*.nupkg" -s "$NUGET_SOURCE" -k "$NUGET_API_KEY" --skip-duplicate

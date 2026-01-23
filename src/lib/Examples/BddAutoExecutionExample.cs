@@ -1,4 +1,7 @@
-namespace LowlandTech.Specs;
+using LowlandTech.Specs.Attributes;
+using LowlandTech.Specs.Execution;
+
+namespace LowlandTech.Specs.Examples;
 
 /// <summary>
 /// Example usage of the BDD auto-execution framework.

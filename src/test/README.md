@@ -199,4 +199,4 @@ Scenario: Deposit funds with manual test execution
 
 - [Framework README](../lib/README.md) - Core framework documentation
 - [UI README](../ui/README.md) - Blazor visualization app
-- [BddAutoExecutionExample](../lib/BddAutoExecutionExample.cs) - Example implementations
+- [BddAutoExecutionExample](../lib/Examples/BddAutoExecutionExample.cs) - Example implementations

@@ -1,7 +1,7 @@
 using Xunit;
 using Xunit.v3;
 
-namespace LowlandTech.Specs;
+namespace LowlandTech.Specs.Attributes;
 
 /// <summary>
 /// Marks a method as a test assertion in a BDD-style test class.

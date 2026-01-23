@@ -1,6 +1,6 @@
 using System.Runtime.CompilerServices;
 
-namespace LowlandTech.Specs;
+namespace LowlandTech.Specs.Execution;
 
 /// <summary>
 /// Extension methods for BDD test auto-execution and validation.

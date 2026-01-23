@@ -1,4 +1,4 @@
-namespace LowlandTech.Specs;
+namespace LowlandTech.Specs.Attributes;
 
 /// <summary>
 /// Marks a method as the precondition setup in a BDD-style test class.

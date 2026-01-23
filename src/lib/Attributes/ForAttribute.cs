@@ -1,4 +1,4 @@
-namespace LowlandTech.Specs;
+namespace LowlandTech.Specs.Attributes;
 
 /// <summary>
 /// Marks a method as the state/SUT binding in a BDD-style test class.

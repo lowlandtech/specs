@@ -21,7 +21,7 @@ app.UseAntiforgery();
 
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode()
-    .AddAdditionalAssemblies(typeof(LowlandTech.Specs.BddAutoExecutionExample).Assembly);
+    .AddAdditionalAssemblies(typeof(LowlandTech.Specs.Examples.BddAutoExecutionExample).Assembly);
 
 app.Run();
 

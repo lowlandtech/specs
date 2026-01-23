@@ -1,8 +1,9 @@
 @using static LowlandTech.Specs.UI.Components.ScenarioInfo
 @using System.Text.Json
 
-<div class="mt-4">
+<div class="mt-4" data-testid="tryit-scenario" data-scenario-id="@Scenario.ScenarioAttribute.ScenarioId">
     <button @onclick="ToggleTryIt" 
+            data-testid="toggle-tryit"
             class="flex items-center gap-2 text-sm font-medium text-blue-400 hover:text-blue-300 transition-colors">
         <svg class="w-4 h-4" width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
             <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/>
@@ -31,6 +32,7 @@
 
             <!-- Run Button -->
             <button @onclick="RunTest" 
+                    data-testid="run-test"
                     disabled="@isRunning"
                     class="w-full px-4 py-2 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-600 text-white font-medium rounded transition-colors flex items-center justify-center gap-2">
                 @if (isRunning)
@@ -53,7 +55,7 @@
             <!-- Results -->
             @if (result != null)
             {
-                <div class="border border-gray-700 rounded-lg overflow-hidden">
+                <div class="border border-gray-700 rounded-lg overflow-hidden" data-testid="test-result" data-success="@(result.Success ? "true" : "false")">
                     <div class="px-4 py-3 @(result.Success ? "bg-green-900/30 border-b border-green-700" : "bg-red-900/30 border-b border-red-700")">
                         <div class="flex items-center gap-2">
                             @if (result.Success)
@@ -73,7 +75,7 @@
                         </div>
                         @if (!string.IsNullOrWhiteSpace(result.ErrorMessage))
                         {
-                            <p class="text-sm text-red-300 mt-1">@result.ErrorMessage</p>
+                            <p class="text-sm text-red-300 mt-1" data-testid="test-error">@result.ErrorMessage</p>
                         }
                     </div>
 

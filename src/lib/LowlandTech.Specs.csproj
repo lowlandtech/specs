@@ -16,10 +16,13 @@
     <Copyright>Copyright © 2023-2025 LowlandTech</Copyright>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageProjectUrl>https://components.lowlandtech.com/specs</PackageProjectUrl>
-    <PackageTags>bdd;gherkin;testing;xunit;executable-specifications;given-when-then;specification;test-framework</PackageTags>
+    <PackageReadmeFile>readme.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+    <PackageTags>template;templating;code-generation;text-generation;interpolation;razor-alternative;lightweight;zero-dependency</PackageTags>
+    <PackageReleaseNotes>See changelog.md for release notes</PackageReleaseNotes>
     
     <!-- Repository Information -->
-    <RepositoryUrl>https://github.com/lowlandtech/tinytools</RepositoryUrl>
+    <RepositoryUrl>https://github.com/lowlandtech/specs</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     
@@ -47,5 +50,19 @@
     <PackageReference Include="Microsoft.SourceLink.GitHub" Version="10.0.102" PrivateAssets="All" />
     <PackageReference Include="xunit.v3.extensibility.core" Version="3.2.2" />
   </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\readme.md" Pack="true" PackagePath="\" />
+    <None Include="..\..\icon.png" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <Target Name="PreparePackageReleaseNotesFromFile" BeforeTargets="GenerateNuspec">
+    <ReadLinesFromFile File="../../changelog.md" Condition="Exists('../../changelog.md')">
+      <Output TaskParameter="Lines" ItemName="ReleaseNoteLines" />
+    </ReadLinesFromFile>
+    <PropertyGroup>
+      <PackageReleaseNotes Condition="'@(ReleaseNoteLines)' != ''">@(ReleaseNoteLines, '%0a')</PackageReleaseNotes>
+    </PropertyGroup>
+  </Target>
 
 </Project>

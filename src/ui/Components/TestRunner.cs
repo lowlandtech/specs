@@ -1,5 +1,5 @@
 using System.Text.Json;
-using LowlandTech.Specs;
+using LowlandTech.Specs.Attributes;
 
 namespace LowlandTech.Specs.UI.Components;
 
@@ -98,22 +98,27 @@ public class TestRunner
             {
                 // Get expected value: custom UI input > Then JSON > attribute default
                 var expectedValue = then.Attribute.Expected;
+                var operatorType = then.Attribute.Operator ?? "Equals";
                 var expectedKey = then.MethodName + "_" + then.Attribute.Property;
                 
-                if (customExpectedValues?.TryGetValue(expectedKey, out var customExpected) == true && 
-                    !string.IsNullOrWhiteSpace(customExpected))
+                // Only look for JSON/custom expected values for "Equals" operator
+                if (operatorType.Equals("Equals", StringComparison.OrdinalIgnoreCase))
                 {
-                    expectedValue = ParseExpectedValue(customExpected);
-                }
-                else if (expectedOutcomes?.TryGetValue(then.Attribute.Property, out var jsonExpected) == true)
-                {
-                    expectedValue = jsonExpected;
+                    if (customExpectedValues?.TryGetValue(expectedKey, out var customExpected) == true && 
+                        !string.IsNullOrWhiteSpace(customExpected))
+                    {
+                        expectedValue = ParseExpectedValue(customExpected);
+                    }
+                    else if (expectedOutcomes?.TryGetValue(then.Attribute.Property, out var jsonExpected) == true)
+                    {
+                        expectedValue = jsonExpected;
+                    }
                 }
                 
                 // Primary assertion
                 var assertion = new AssertionResult
                 {
-                    Description = then.Attribute.Comment ?? $"{then.Attribute.Property} should equal {expectedValue}",
+                    Description = then.Attribute.Comment ?? $"{then.Attribute.Property} {operatorType} {expectedValue}",
                     Expected = expectedValue
                 };
 
@@ -122,7 +127,7 @@ public class TestRunner
                     if (finalState.TryGetValue(then.Attribute.Property, out var actualValue))
                     {
                         assertion.Actual = actualValue;
-                        assertion.Passed = ValuesEqual(actualValue, expectedValue);
+                        assertion.Passed = CompareValues(actualValue, expectedValue, operatorType);
                     }
                     else
                     {
@@ -133,32 +138,38 @@ public class TestRunner
 
                 result.Assertions.Add(assertion);
                 
+                
                 // Postcondition assertion (if specified)
                 if (!string.IsNullOrWhiteSpace(then.Attribute.PostconditionProperty))
                 {
                     var postconditionExpected = then.Attribute.PostconditionExpected;
+                    var postconditionOperator = then.Attribute.PostconditionOperator ?? "Equals";
                     var postconditionKey = then.MethodName + "_" + then.Attribute.PostconditionProperty;
                     
-                    if (customExpectedValues?.TryGetValue(postconditionKey, out var customPostcondition) == true && 
-                        !string.IsNullOrWhiteSpace(customPostcondition))
+                    // Only look for JSON/custom expected values for "Equals" operator
+                    if (postconditionOperator.Equals("Equals", StringComparison.OrdinalIgnoreCase))
                     {
-                        postconditionExpected = ParseExpectedValue(customPostcondition);
-                    }
-                    else if (expectedOutcomes?.TryGetValue(then.Attribute.PostconditionProperty, out var jsonPostcondition) == true)
-                    {
-                        postconditionExpected = jsonPostcondition;
+                        if (customExpectedValues?.TryGetValue(postconditionKey, out var customPostcondition) == true && 
+                            !string.IsNullOrWhiteSpace(customPostcondition))
+                        {
+                            postconditionExpected = ParseExpectedValue(customPostcondition);
+                        }
+                        else if (expectedOutcomes?.TryGetValue(then.Attribute.PostconditionProperty, out var jsonPostcondition) == true)
+                        {
+                            postconditionExpected = jsonPostcondition;
+                        }
                     }
                     
                     var postconditionAssertion = new AssertionResult
                     {
-                        Description = $"{then.Attribute.PostconditionProperty} should equal {postconditionExpected}",
+                        Description = $"{then.Attribute.PostconditionProperty} {postconditionOperator} {postconditionExpected}",
                         Expected = postconditionExpected
                     };
                     
                     if (finalState.TryGetValue(then.Attribute.PostconditionProperty, out var actualValue))
                     {
                         postconditionAssertion.Actual = actualValue;
-                        postconditionAssertion.Passed = ValuesEqual(actualValue, postconditionExpected);
+                        postconditionAssertion.Passed = CompareValues(actualValue, postconditionExpected, postconditionOperator);
                     }
                     else
                     {
@@ -332,6 +343,53 @@ public class TestRunner
         return actual.ToString() == expected.ToString();
     }
 
+    private static bool CompareValues(object? actual, object? expected, string operatorType)
+    {
+        // Handle type conversions
+        if (actual is JsonElement jsonElement)
+        {
+            actual = ConvertJsonElement(jsonElement);
+        }
+
+        return operatorType switch
+        {
+            "Equals" => ValuesEqual(actual, expected),
+            "NotEquals" => !ValuesEqual(actual, expected),
+            "GreaterThan" => CompareNumeric(actual, expected) > 0,
+            "GreaterThanOrEquals" => CompareNumeric(actual, expected) >= 0,
+            "LessThan" => CompareNumeric(actual, expected) < 0,
+            "LessThanOrEquals" => CompareNumeric(actual, expected) <= 0,
+            "Contains" => actual?.ToString()?.Contains(expected?.ToString() ?? "") ?? false,
+            "IsNull" => actual == null,
+            "IsNotNull" => actual != null,
+            _ => ValuesEqual(actual, expected) // Default to Equals
+        };
+    }
+
+    private static int CompareNumeric(object? actual, object? expected)
+    {
+        // Convert to decimal for comparison
+        var actualValue = ConvertToDecimal(actual);
+        var expectedValue = ConvertToDecimal(expected);
+
+        return actualValue.CompareTo(expectedValue);
+    }
+
+    private static decimal ConvertToDecimal(object? value)
+    {
+        if (value == null) return 0;
+
+        return value switch
+        {
+            decimal d => d,
+            int i => i,
+            long l => l,
+            double d => (decimal)d,
+            float f => (decimal)f,
+            _ => decimal.TryParse(value.ToString(), out var result) ? result : 0
+        };
+    }
+
     public static string GetExampleJson(ScenarioInfo scenario)
     {
         var example = new Dictionary<string, object?>();
@@ -410,26 +468,45 @@ public class TestRunner
         }
         
         // Build Then section from Then attributes
+        // Only include assertions with "Equals" operator and don't overwrite existing values
         var then = new Dictionary<string, object?>();
         foreach (var thenAttr in scenario.ThenAttributes)
         {
-            // Debug: Log what we're reading
-            Console.WriteLine($"DEBUG Then: Property={thenAttr.Attribute.Property}, Expected={thenAttr.Attribute.Expected}, ExpectedType={thenAttr.Attribute.Expected?.GetType().Name}");
+            // Only include "Equals" assertions for the expected values JSON
+            // Other operators (GreaterThan, LessThan, etc.) don't make sense as expected values
+            var operatorType = thenAttr.Attribute.Operator ?? "Equals";
             
             if (!string.IsNullOrWhiteSpace(thenAttr.Attribute.Property) && 
                 thenAttr.Attribute.Expected != null)
             {
-                then[thenAttr.Attribute.Property] = thenAttr.Attribute.Expected;
+                // Only add if:
+                // 1. Property doesn't exist yet, OR
+                // 2. Current operator is "Equals" (takes priority)
+                if (!then.ContainsKey(thenAttr.Attribute.Property))
+                {
+                    // Only add Equals assertions to the expected values
+                    if (operatorType.Equals("Equals", StringComparison.OrdinalIgnoreCase))
+                    {
+                        then[thenAttr.Attribute.Property] = thenAttr.Attribute.Expected;
+                    }
+                }
             }
+            
+            // Handle postconditions
             if (!string.IsNullOrWhiteSpace(thenAttr.Attribute.PostconditionProperty) &&
                 thenAttr.Attribute.PostconditionExpected != null)
             {
-                Console.WriteLine($"DEBUG Postcondition: Property={thenAttr.Attribute.PostconditionProperty}, Expected={thenAttr.Attribute.PostconditionExpected}");
-                then[thenAttr.Attribute.PostconditionProperty] = thenAttr.Attribute.PostconditionExpected;
+                var postconditionOperator = thenAttr.Attribute.PostconditionOperator ?? "Equals";
+                
+                // Only add if property doesn't exist yet and operator is Equals
+                if (!then.ContainsKey(thenAttr.Attribute.PostconditionProperty) &&
+                    postconditionOperator.Equals("Equals", StringComparison.OrdinalIgnoreCase))
+                {
+                    then[thenAttr.Attribute.PostconditionProperty] = thenAttr.Attribute.PostconditionExpected;
+                }
             }
         }
         
-        Console.WriteLine($"DEBUG Final Then JSON: {JsonSerializer.Serialize(then)}");
         example["Then"] = then;
 
         return JsonSerializer.Serialize(example, new JsonSerializerOptions 
