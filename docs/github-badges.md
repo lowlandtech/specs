@@ -11,7 +11,7 @@ Add at the top of your README.md:
 
 [![CI/CD Pipeline](https://github.com/YOUR_USERNAME/lowlandtech.specs/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/YOUR_USERNAME/lowlandtech.specs/actions/workflows/ci-cd.yml)
 [![Playwright E2E Tests](https://github.com/YOUR_USERNAME/lowlandtech.specs/actions/workflows/playwright-tests.yml/badge.svg)](https://github.com/YOUR_USERNAME/lowlandtech.specs/actions/workflows/playwright-tests.yml)
-[![NuGet](https://img.shields.io/nuget/v/LowlandTech.TinyTools.svg)](https://www.nuget.org/packages/LowlandTech.TinyTools/)
+[![NuGet](https://img.shields.io/nuget/v/LowlandTech.Specs.svg)](https://www.nuget.org/packages/LowlandTech.Specs/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 > A BDD (Behavior-Driven Development) testing framework with executable specifications integrated with xUnit v3.
@@ -24,7 +24,7 @@ Add at the top of your README.md:
 ## Compact Version
 
 ```markdown
-[![Build](https://github.com/YOUR_USERNAME/lowlandtech.specs/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/YOUR_USERNAME/lowlandtech.specs/actions/workflows/ci-cd.yml) [![E2E](https://github.com/YOUR_USERNAME/lowlandtech.specs/actions/workflows/playwright-tests.yml/badge.svg)](https://github.com/YOUR_USERNAME/lowlandtech.specs/actions/workflows/playwright-tests.yml) [![NuGet](https://img.shields.io/nuget/v/LowlandTech.TinyTools.svg)](https://www.nuget.org/packages/LowlandTech.TinyTools/)
+[![Build](https://github.com/YOUR_USERNAME/lowlandtech.specs/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/YOUR_USERNAME/lowlandtech.specs/actions/workflows/ci-cd.yml) [![E2E](https://github.com/YOUR_USERNAME/lowlandtech.specs/actions/workflows/playwright-tests.yml/badge.svg)](https://github.com/YOUR_USERNAME/lowlandtech.specs/actions/workflows/playwright-tests.yml) [![NuGet](https://img.shields.io/nuget/v/LowlandTech.Specs.svg)](https://www.nuget.org/packages/LowlandTech.Specs/)
 ```
 
 ---
@@ -98,7 +98,7 @@ Show status for specific branches:
 
 [![CI/CD Pipeline](https://github.com/lowlandtech/specs/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/lowlandtech/specs/actions/workflows/ci-cd.yml)
 [![Playwright E2E](https://github.com/lowlandtech/specs/actions/workflows/playwright-tests.yml/badge.svg)](https://github.com/lowlandtech/specs/actions/workflows/playwright-tests.yml)
-[![NuGet](https://img.shields.io/nuget/v/LowlandTech.TinyTools.svg)](https://www.nuget.org/packages/LowlandTech.TinyTools/)
+[![NuGet](https://img.shields.io/nuget/v/LowlandTech.Specs.svg)](https://www.nuget.org/packages/LowlandTech.Specs/)
 [![.NET](https://img.shields.io/badge/.NET-8%20%7C%209%20%7C%2010-512BD4)](https://dotnet.microsoft.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![codecov](https://codecov.io/gh/lowlandtech/specs/branch/main/graph/badge.svg)](https://codecov.io/gh/lowlandtech/specs)
@@ -117,7 +117,7 @@ Show status for specific branches:
 ## Quick Start
 
 \```bash
-dotnet add package LowlandTech.TinyTools
+dotnet add package LowlandTech.Specs
 \```
 
 [... rest of your README ...]
@@ -143,7 +143,7 @@ These update automatically based on your repository:
 
 ```markdown
 <!-- Download count -->
-![Downloads](https://img.shields.io/nuget/dt/LowlandTech.TinyTools)
+![Downloads](https://img.shields.io/nuget/dt/LowlandTech.Specs)
 
 <!-- Contributors -->
 ![Contributors](https://img.shields.io/github/contributors/YOUR_USERNAME/lowlandtech.specs)

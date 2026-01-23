@@ -18,7 +18,7 @@
     <PackageProjectUrl>https://components.lowlandtech.com/specs</PackageProjectUrl>
     <PackageReadmeFile>readme.md</PackageReadmeFile>
     <PackageIcon>icon.png</PackageIcon>
-    <PackageTags>template;templating;code-generation;text-generation;interpolation;razor-alternative;lightweight;zero-dependency</PackageTags>
+    <PackageTags>bdd;gherkin;testing;xunit;executable-specifications;given-when-then;specification;test-framework</PackageTags>
     <PackageReleaseNotes>See changelog.md for release notes</PackageReleaseNotes>
     
     <!-- Repository Information -->

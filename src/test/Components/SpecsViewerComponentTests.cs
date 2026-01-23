@@ -14,7 +14,7 @@ public class SpecsViewerComponentTests : BunitTestContext
     public void SpecsViewer_Renders_Successfully()
     {
         // Act
-        var cut = RenderComponent<SpecsViewer>();
+        var cut = Render<SpecsViewer>();
 
         // Assert
         Assert.NotNull(cut);
@@ -25,7 +25,7 @@ public class SpecsViewerComponentTests : BunitTestContext
     public void SpecsViewer_LoadsFeatures_DisplaysScenariosCount()
     {
         // Act
-        var cut = RenderComponent<SpecsViewer>();
+        var cut = Render<SpecsViewer>();
 
         // Assert - should contain scenario cards
         var scenarioCards = cut.FindAll("[data-testid='scenario-card']");
@@ -43,7 +43,7 @@ public class SpecsViewerComponentTests : BunitTestContext
             .Count();
 
         // Act
-        var cut = RenderComponent<SpecsViewer>();
+        var cut = Render<SpecsViewer>();
 
         // Assert
         var scenarioCards = cut.FindAll("[data-testid='scenario-card']");

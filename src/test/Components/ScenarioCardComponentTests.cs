@@ -17,7 +17,7 @@ public class ScenarioCardComponentTests : BunitTestContext
         var scenario = features.First().UserStories.First().Scenarios.First();
 
         // Act
-        var cut = RenderComponent<ScenarioCard>(parameters => parameters
+        var cut = Render<ScenarioCard>(parameters => parameters
             .Add(p => p.Scenario, scenario));
 
         // Assert
@@ -33,7 +33,7 @@ public class ScenarioCardComponentTests : BunitTestContext
         var scenario = features.First().UserStories.First().Scenarios.First();
 
         // Act
-        var cut = RenderComponent<ScenarioCard>(parameters => parameters
+        var cut = Render<ScenarioCard>(parameters => parameters
             .Add(p => p.Scenario, scenario));
 
         // Assert
@@ -49,7 +49,7 @@ public class ScenarioCardComponentTests : BunitTestContext
         var scenario = features.First().UserStories.First().Scenarios.First();
 
         // Act
-        var cut = RenderComponent<ScenarioCard>(parameters => parameters
+        var cut = Render<ScenarioCard>(parameters => parameters
             .Add(p => p.Scenario, scenario));
 
         // Assert - should contain Gherkin keywords

@@ -17,7 +17,7 @@ public class TryItScenarioComponentTests : BunitTestContext
         var scenario = features.First().UserStories.First().Scenarios.First();
 
         // Act
-        var cut = RenderComponent<TryItScenario>(parameters => parameters
+        var cut = Render<TryItScenario>(parameters => parameters
             .Add(p => p.Scenario, scenario));
 
         // Assert
@@ -32,7 +32,7 @@ public class TryItScenarioComponentTests : BunitTestContext
         var scenario = features.First().UserStories.First().Scenarios.First();
 
         // Act
-        var cut = RenderComponent<TryItScenario>(parameters => parameters
+        var cut = Render<TryItScenario>(parameters => parameters
             .Add(p => p.Scenario, scenario));
 
         // Assert
@@ -47,7 +47,7 @@ public class TryItScenarioComponentTests : BunitTestContext
         var features = SpecificationService.LoadFeatures();
         var scenario = features.First().UserStories.First().Scenarios.First();
 
-        var cut = RenderComponent<TryItScenario>(parameters => parameters
+        var cut = Render<TryItScenario>(parameters => parameters
             .Add(p => p.Scenario, scenario));
 
         var runButton = cut.Find("[data-testid='run-test']");
