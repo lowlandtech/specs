@@ -1,6 +1,5 @@
 <Solution>
   <Folder Name="/src/">
-    <Project Path="src/e2e/LowlandTech.Specs.ETE.Tests.csproj" />
     <Project Path="src/lib/LowlandTech.Specs.csproj" />
     <Project Path="src/ui/LowlandTech.Specs.UI.csproj" />
     <Project Path="src/test/LowlandTech.Specs.Tests.csproj" />

@@ -1,12 +1,17 @@
 using LowlandTech.Specs.UI.Components;
 
-namespace LowlandTech.Specs.ETE.Tests;
+namespace LowlandTech.Specs.Tests.Integration;
 
-public class SpecViewerE2ETests
+/// <summary>
+/// Integration tests for the SpecsViewer testing all scenarios execute successfully.
+/// Moved from E2E project - doesn't require Playwright, just tests the TestRunner.
+/// </summary>
+public class SpecViewerIntegrationTests
 {
     [Fact]
-    public void SpecsViewer_DefaultUseCaseData_PassesAllScenarios()
+    public void SpecsViewer_AllScenarios_ExecuteSuccessfully()
     {
+        // Arrange
         var features = SpecificationService.LoadFeatures();
 
         var scenarios = features
@@ -14,8 +19,10 @@ public class SpecViewerE2ETests
             .SelectMany(userStory => userStory.Scenarios)
             .ToList();
 
+        // Assert we have scenarios to test
         Assert.NotEmpty(scenarios);
 
+        // Act & Assert - each scenario should execute successfully
         foreach (var scenario in scenarios)
         {
             var jsonData = TestRunner.GetExampleJson(scenario);
